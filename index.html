@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 77, 109, 0.7);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 20px;
+}
+
+.buttons {
+    position: relative;
+    height: 150px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+#no {
+    background: #eee;
+    color: #444;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+}
+
+/* Proposal Screen */
+.proposal {
+    display: none;
+    text-align: center;
+}
+
+.proposal h2 {
+    color: #ff4d6d;
+    font-size: 26px;
+}
+
+.proposal p {
+    font-size: 18px;
+}
+
+/* Music Button */
+.music-btn {
+    margin-top: 15px;
+    font-size: 14px;
+    background: transparent;
+    border: 2px solid #ff4d6d;
+    color: #ff4d6d;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons" id="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <div class="proposal" id="proposal">
+        <h2>She said YES 💍💕</h2>
+        <p>
+            From this moment,<br>
+            you officially own my heart ❤️<br><br>
+            Will you go on many dates,<br>
+            laughs & forever memories with me? 😘
+        </p>
+    </div>
+
+    <button class="music-btn" id="musicBtn">🎵 Play Music</button>
+</div>
+
+<!-- Optional Romantic Music -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Floating Hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+
+/* No Button Escape */
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const buttons = document.getElementById("buttons");
+const proposal = document.getElementById("proposal");
+
+function moveNo() {
+    const maxX = buttons.clientWidth - noBtn.clientWidth;
+    const maxY = buttons.clientHeight - noBtn.clientHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* Yes Click */
+yesBtn.addEventListener("click", () => {
+    buttons.style.display = "none";
+    proposal.style.display = "block";
+});
+
+/* Music Toggle */
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+let playing = false;
+
+musicBtn.addEventListener("click", () => {
+    if (!playing) {
+        music.play();
+        musicBtn.innerText = "⏸ Pause Music";
+    } else {
+        music.pause();
+        musicBtn.innerText = "🎵 Play Music";
+    }
+    playing = !playing;
+});
+</script>
+
+</body>
+</html>
